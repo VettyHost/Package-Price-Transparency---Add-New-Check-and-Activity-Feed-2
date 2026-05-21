@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vetty - Test Emp Profile Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    
+    /* Ensure the vertical timeline line does not dangle below the bottom-most item */
+    #timelineContainer > div:last-child .line-segment {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-[#1e293b] p-4 md:p-8 min-h-screen flex flex-col items-center">
+
+  <!-- Elegant, Native-looking Flow Switcher (Simplified and integrated) -->
+  <div class="w-full max-w-5xl flex flex-col sm:flex-row items-center justify-between mb-5 gap-3">
+    <div class="flex items-center gap-1 bg-slate-200/60 p-1 rounded-xl text-xs font-bold border border-slate-300/20 shadow-sm">
+      <button id="btnSelectInviteFlow" class="px-4 py-2 rounded-lg bg-white shadow-sm text-slate-800 transition duration-155">Invite Flow</button>
+      <button id="btnSelectOnBehalfFlow" class="px-4 py-2 rounded-lg text-slate-500 hover:text-slate-855 transition duration-155">Fill On Behalf</button>
+    </div>
+    
+    <!-- Dynamic Client Setter -->
+    <div class="flex items-center gap-2 text-xs">
+      <span class="text-slate-400 font-bold">Client Name:</span>
+      <input id="inputClientName" type="text" value="Work Validater" class="bg-white text-slate-700 font-bold rounded-xl px-3 py-1.5 border border-slate-200 focus:outline-none focus:border-blue-500 w-48 shadow-sm transition" />
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="w-full max-w-5xl space-y-6 relative">
+
+    <!-- CANDIDATE PROFILE HEADER CARD (Realigned perfectly to match image_ca7bca.png) -->
+    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
+      
+      <!-- Left Side Column containing Avatar, Name, screening tags AND left-aligned details -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- Avatar & General Info -->
+        <div class="flex items-start gap-4">
+          <div class="w-16 h-16 rounded-full bg-[#e2e8f0] flex items-center justify-center text-slate-400 overflow-hidden shrink-0">
+            <svg class="w-12 h-12 mt-3" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.67-5-3.33-8-4z"/>
+            </svg>
+          </div>
+          <div class="space-y-1.5 flex-1">
+            <h2 id="candidateName" class="text-lg font-bold text-slate-800">Test Emp</h2>
+            <!-- Status indicator -->
+            <div class="inline-block bg-blue-600 text-white text-[10px] font-extrabold px-3 py-1 rounded tracking-wide uppercase select-none">
+              In Progress (0% complete)
+            </div>
+          </div>
+        </div>
+
+        <!-- Screening tags dropdown -->
+        <div class="w-full">
+          <select class="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-700 focus:outline-none w-full max-w-[180px]">
+            <option>Screening Tags</option>
+          </select>
+        </div>
+
+        <!-- Left Details aligned directly underneath the Avatar image column -->
+        <div class="space-y-2.5 text-xs text-slate-600 pt-2">
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">Added By</span>
+            <span id="addedByLabel" class="font-bold text-slate-700">Work Validater</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium flex items-center gap-1">
+              Assignee
+              <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-blue-100 text-blue-600 text-[9px] font-bold cursor-help" title="Info">i</span>
+            </span>
+            <span class="font-bold text-slate-700">Assignee Added (1)</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">Package</span>
+            <span class="font-bold text-slate-700">basic package</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">Department</span>
+            <span class="font-bold text-slate-700">Talent Acquisition</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">Location</span>
+            <span class="font-bold text-slate-700">New Newyork</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">Order ID</span>
+            <span class="font-mono font-bold text-slate-700">WQBOJ</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">Candidate ID</span>
+            <span class="font-mono text-slate-700">6a030ef676443f6c24ca15b5</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">ID</span>
+            <a href="#" class="text-blue-600 font-bold hover:underline">Add</a>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">Expected Employment</span>
+            <a href="#" class="text-blue-600 font-bold hover:underline">Add</a>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-36 shrink-0 font-medium">Start Date</span>
+            <span class="font-bold text-slate-750"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side Column containing header buttons and metadata details (Pulled up into blank white spaces) -->
+      <div class="lg:col-span-7 flex flex-col justify-start gap-3 font-bold">
+        
+        <!-- Button Actions Row matching screenshot actions -->
+        <div class="flex flex-wrap gap-2.5 justify-start lg:justify-end pb-3 border-b border-slate-100">
+          <button id="btnOpenChecksDrawer" class="flex items-center gap-2 bg-[#f8fafc] hover:bg-slate-50 text-slate-700 font-bold text-xs py-2 px-3.5 rounded-xl border border-slate-200 shadow-sm transition">
+            <svg class="w-3.5 h-3.5 text-slate-500 fill-current" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v6H3a1 1 0 100 2h6v6a1 1 0 102 0v-6h6a1 1 0 100-2h-6V3z"/></svg>
+            Add New Checks
+          </button>
+          
+          <button class="flex items-center gap-2 bg-[#f8fafc] hover:bg-slate-50 text-slate-700 font-bold text-xs py-2 px-3.5 rounded-xl border border-slate-200 shadow-sm transition-colors">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Documents and Disclosures
+          </button>
+
+          <button id="btnOpenCostSummary" class="flex items-center gap-2 bg-[#f8fafc] hover:bg-slate-50 hover:text-blue-600 text-slate-700 font-bold text-xs py-2 px-3.5 rounded-xl border border-slate-200 shadow-sm transition">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Cost Summary
+          </button>
+        </div>
+
+        <!-- Right Column details pulled up closer into empty blank white space -->
+        <div class="space-y-2 text-xs text-slate-600 font-normal pt-1">
+          <div class="flex items-start">
+            <span class="text-slate-400 w-32 shrink-0 font-medium">Date Of Birth</span>
+            <span class="font-bold text-slate-700">05/07/XXXX <a href="#" class="text-blue-600 font-bold ml-1 hover:underline">View</a></span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-32 shrink-0 font-medium flex items-center gap-1">Address
+              <svg class="w-3.5 h-3.5 text-slate-400 inline shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+            </span>
+            <span class="font-bold text-slate-700">Test, Brooklyn, NY, 11211</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-32 shrink-0 font-medium">Email Address</span>
+            <span class="font-bold text-slate-700">debendu.roy+45678@vetty.co</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-32 shrink-0 font-medium">Phone #</span>
+            <span class="font-bold text-slate-700">(222) 222-2222</span>
+          </div>
+          <div class="flex items-start">
+            <span class="text-slate-400 w-32 shrink-0 font-medium">Social Security #</span>
+            <span class="font-bold text-slate-700">XXX-XX-2222 <a href="#" class="text-blue-600 font-bold ml-1 hover:underline">View</a></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN BODY GRID (ACTIONS & TIMELINE vs. VERIFIED PROFILE CARDS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- LEFT COLUMN: ACTIONS & TIMELINE -->
+      <div class="lg:col-span-5 space-y-6 flex flex-col">
+        
+        <!-- ACTIONS CONTAINER CARD -->
+        <div class="space-y-2.5">
+          <div class="flex justify-between items-center px-1">
+            <h3 class="text-sm font-bold text-slate-800">Actions</h3>
+            <a href="#" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 transition">More Actions...</a>
+          </div>
+          <div class="bg-[#edf2f7]/60 border border-slate-200 rounded-2xl p-6 flex items-center justify-center text-center min-h-[125px] shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 leading-relaxed select-none">
+              Quick action for you to take will appear here.<br>
+              Currently everything is humming along smoothly.
+            </p>
+          </div>
+        </div>
+
+        <!-- ACTIVITY FEED CARD -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col h-full min-h-[420px]">
+          
+          <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-widest text-[#1e293b]">Activity Feed</h3>
+            <button class="text-[10px] font-bold text-blue-600 flex items-center gap-1 hover:underline">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Export Activity Feed
+            </button>
+          </div>
+
+          <!-- Timeline Track Container -->
+          <div class="relative flex-1">
+            
+            <!-- Dynamic Interactive Timeline List (Renders bottom to top) -->
+            <div id="timelineContainer" class="space-y-6 z-10 relative">
+              <!-- Content gets injected chronologically based on flow state & additions -->
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: VERIFIED PROFILE / SCREENING CARDS -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+          
+          <div class="flex justify-start items-center gap-2 border-b border-slate-100 pb-3">
+            <h3 class="text-sm font-extrabold text-slate-800">Verified Profile</h3>
+            <!-- Human silhouette icon sitting directly beside the text instead of the extreme right -->
+            <svg class="w-5 h-5 text-slate-500 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </div>
+
+          <!-- Background Screening Group card -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-1.5 text-slate-800 font-bold text-xs uppercase tracking-wider pb-1">
+              Background Screening
+            </div>
+
+            <!-- List divisions based on Vetty Categories -->
+            <div class="space-y-3">
+              
+              <!-- Identity Segment -->
+              <div class="space-y-2">
+                <div class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase pl-2">Identity</div>
+                <div class="bg-[#f8fafc] border border-slate-100 rounded-xl p-3.5 flex justify-between items-start text-xs">
+                  <span class="font-bold text-slate-700 mt-0.5">Social Security Trace</span>
+                  <div class="flex flex-col items-end shrink-0 select-none">
+                    <span class="text-[10px] font-extrabold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">In Progress</span>
+                    <span class="text-[10px] text-slate-400 font-bold mt-1">05/12/2026</span>
+                  </div>
+                </div>
+                <div id="profileIdentityCustomContainer" class="space-y-2"></div>
+              </div>
+
+              <!-- Basic Criminal Segment -->
+              <div class="space-y-2">
+                <div class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase pl-2">Basic Criminal</div>
+                <div class="bg-[#f8fafc] border border-slate-100 rounded-xl p-3.5 flex justify-between items-start text-xs">
+                  <span class="font-bold text-slate-700 mt-0.5">Sex Offender Registry</span>
+                  <div class="flex flex-col items-end shrink-0 select-none">
+                    <span class="text-[10px] font-extrabold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">In Progress</span>
+                    <span class="text-[10px] text-slate-400 font-bold mt-1">05/12/2026</span>
+                  </div>
+                </div>
+                <div id="profileCriminalCustomContainer" class="space-y-2"></div>
+              </div>
+
+              <!-- Advanced Criminal Segment -->
+              <div class="space-y-2">
+                <div class="text-[10px] font-extrabold text-[#94a3b8] tracking-wider uppercase pl-2">Advanced Criminal</div>
+                <div class="bg-[#f8fafc] border border-slate-100 rounded-xl p-3.5 flex justify-between items-start text-xs">
+                  <span class="font-bold text-slate-700 mt-0.5">County Criminal Check</span>
+                  <div class="flex flex-col items-end shrink-0 select-none">
+                    <span class="text-[10px] font-extrabold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">In Progress</span>
+                    <span class="text-[10px] text-slate-400 font-bold mt-1">05/12/2026</span>
+                  </div>
+                </div>
+                <div class="bg-[#f8fafc] border border-slate-100 rounded-xl p-3.5 flex justify-between items-start text-xs">
+                  <span class="font-bold text-slate-700 mt-0.5">State Criminal Check</span>
+                  <div class="flex flex-col items-end shrink-0 select-none">
+                    <span class="text-[10px] font-extrabold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">In Progress</span>
+                    <span class="text-[10px] text-slate-400 font-bold mt-1">05/12/2026</span>
+                  </div>
+                </div>
+                <div id="profileAdvancedCustomContainer" class="space-y-2"></div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM COST SEGMENT (DISCLAIMER STACKED UNDERNEATH TOTAL COST) -->
+    <div class="border-t border-slate-200 mt-8 pt-6 flex flex-col items-end gap-2 relative">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-slate-600">Total Cost*:</span>
+        <!-- Green text color caret toggle button -->
+        <button id="btnMainCaret" class="flex items-center gap-1 hover:text-blue-600 text-emerald-600 py-1 font-bold transition focus:outline-none select-none">
+          <span id="txtMainTotal" class="text-emerald-600 font-extrabold text-sm">$1.00</span>
+          <svg id="iconMainCaret" class="w-3.5 h-3.5 text-slate-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- Cost Breakdown Popover with Nested Dropdown for "Added by modify" -->
+      <div id="dropdownMainBreakdown" class="hidden absolute right-0 bottom-16 z-35 w-72 bg-white rounded-xl shadow-2xl border border-slate-200 p-4">
+        <div class="text-xs font-bold text-slate-800 pb-2 mb-2 border-b border-slate-100">Cost Breakdown</div>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between text-slate-500 font-medium">
+            <span>Package Price</span>
+            <span>$1.00</span>
+          </div>
+          
+          <!-- Conditional "Added by modify" section -->
+          <div id="addedByModifyContainer" class="hidden border-t border-slate-100 pt-2 mt-2 w-full">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-slate-700 font-bold text-xs">Added by modify</span>
+            </div>
+            
+            <div id="addedByModifyList" class="mt-1.5 space-y-1 pl-2 border-l border-slate-100 max-h-[140px] overflow-y-auto custom-scrollbar w-full">
+              <!-- Dynamically populated checked rows with 5 items scroll-limit -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aligned Disclaimer Text underneath Total Cost -->
+      <div class="text-[11px] font-medium text-slate-400 text-right w-full mt-1">
+        *Package Cost Does Not Include Pass-Through, Health Screening Fees, And Taxes.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COST SUMMARY MODAL OVERLAY (IMAGE_E6AAA5) -->
+  <div id="costSummaryModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Header -->
+      <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+        <h3 class="text-sm font-bold text-slate-800" id="costSummaryTitle">Cost Summary for Test Emp</h3>
+        <button id="btnCloseCostSummaryX" class="text-slate-400 hover:text-slate-600 focus:outline-none transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-4 custom-scrollbar bg-slate-50/20">
+        <!-- Export Action Row -->
+        <div class="flex justify-end">
+          <button id="btnExportCSV" class="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs py-2 px-4 rounded-lg shadow-sm transition">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"/></svg>
+            Export to CSV
+          </button>
+        </div>
+        
+        <!-- Table Frame (Grid design with inputs exact match) -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden shadow-sm bg-white">
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 select-none">
+                  <th class="p-3 w-10 text-center"><input type="checkbox" checked disabled class="rounded border-slate-300 text-blue-600 focus:ring-blue-500"></th>
+                  <th class="p-3 w-10 font-bold"></th>
+                  <th class="p-3 font-bold min-w-[170px]">Package Name</th>
+                  <th class="p-3 font-bold min-w-[160px]">Check Name</th>
+                  <th class="p-3 font-bold min-w-[110px]">Jurisdictio...</th>
+                  <th class="p-3 font-bold min-w-[110px]">Names Sear...</th>
+                  <th class="p-3 font-bold min-w-[100px]">Complete...</th>
+                  <th class="p-3 font-bold w-16 text-right">Price</th>
+                  <th class="p-3 font-bold w-20 text-right">Passthro...</th>
+                  <th class="p-3 font-bold w-16 text-right">Discount</th>
+                  <th class="p-3 font-bold w-20 text-right">Package...</th>
+                </tr>
+                <!-- Header Filter Inputs -->
+                <tr class="border-b border-slate-200 bg-slate-50/50">
+                  <th class="p-2"></th>
+                  <th class="p-2"></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="package" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="check" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="jurisdiction" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="name" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="completed" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="price" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="passthrough" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="discount" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                  <th class="p-2 px-1"><input type="text" data-filter="packagePrice" class="w-full border border-slate-200 rounded-lg py-1 px-2 text-[10px] text-slate-700 bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-100 transition" placeholder=""></th>
+                </tr>
+              </thead>
+              <!-- Rows -->
+              <tbody id="costSummaryTableBody" class="divide-y divide-slate-150 text-slate-700 font-medium">
+                <!-- Injected Dynamically -->
+              </tbody>
+              <!-- Totals row summary -->
+              <tfoot class="border-t-2 border-slate-200 font-bold bg-slate-50/45 text-slate-800">
+                <tr id="costSummaryTotalRow">
+                  <!-- Injected dynamically -->
+                </tr>
+                <tr id="costSummaryGrandTotalRow" class="border-t border-slate-150">
+                  <!-- Injected dynamically -->
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          
+          <!-- Bottom Pagination Layout matching Image_e6aaa5 -->
+          <div class="bg-white border-t border-slate-200 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 select-none">
+            <div class="flex items-center gap-2">
+              <div class="relative">
+                <select class="appearance-none bg-white border border-slate-200 rounded-lg pl-3 pr-8 py-1.5 font-semibold text-slate-700 focus:outline-none">
+                  <option>25</option>
+                  <option>50</option>
+                  <option>100</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-500">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </div>
+              </div>
+              <span class="font-medium text-slate-400">Per Page</span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+              <span id="txtPaginationInfo" class="font-bold">1 to 1 of 1</span>
+              
+              <div class="flex items-center gap-1">
+                <button class="w-7 h-7 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 cursor-not-allowed">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button class="w-7 h-7 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 cursor-not-allowed">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+              
+              <span class="font-medium text-slate-400">Page 1 of 1</span>
+              
+              <div class="flex items-center gap-1">
+                <button class="w-7 h-7 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 cursor-not-allowed">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button class="w-7 h-7 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 cursor-not-allowed">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      <!-- Bottom Close Button Outside white card -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-center sticky bottom-0">
+        <button id="btnCloseCostSummaryBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs py-2.5 px-8 rounded-full shadow-md transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER OVERLAY -->
+  <div id="drawerOverlay" class="hidden fixed inset-0 bg-black/40 backdrop-blur-[1px] z-40 transition-opacity duration-300"></div>
+
+  <!-- REQUEST CHECKS DRAWER -->
+  <div id="modifyDrawer" class="hidden fixed top-0 right-0 h-full w-full max-w-[460px] bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    
+    <!-- Drawer Title bar -->
+    <div class="p-5 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
+      <h3 class="text-sm font-extrabold text-[#1e293b]">Request Checks</h3>
+      <button id="btnCloseDrawer" class="text-xs font-bold text-slate-500 hover:text-slate-800 bg-slate-50 hover:bg-slate-100 px-2.5 py-1.5 rounded-lg transition">Close</button>
+    </div>
+
+    <!-- Tab options exactly matching screenshot 2 -->
+    <div class="bg-white border-b border-slate-100 px-5 flex gap-4 text-xs font-bold">
+      <button class="py-3.5 text-blue-600 border-b-2 border-blue-600 focus:outline-none transition">Background Screening</button>
+      <button class="py-3.5 text-slate-400 hover:text-slate-600 focus:outline-none transition">Health Screening</button>
+      <button class="py-3.5 text-slate-400 hover:text-slate-600 focus:outline-none transition">Mask Shipping</button>
+    </div>
+
+    <!-- Scrollable checks container -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6 custom-scrollbar bg-white">
+      <input id="searchChecks" type="text" placeholder="Search background screenings" class="w-full bg-[#f8fafc] border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition" />
+
+      <!-- Screen Categories list -->
+      <div id="drawerCategoryContent" class="space-y-6">
+        <!-- Rendered dynamically below via JS -->
+      </div>
+    </div>
+
+    <!-- Sticky Drawer Footer -->
+    <div class="border-t border-slate-100 p-5 bg-slate-50 flex flex-col items-end gap-2 relative">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-slate-600">Total Cost*:</span>
+        <!-- Green indicator with custom caret toggle -->
+        <button id="btnDrawerCaret" class="flex items-center gap-1 hover:text-blue-600 text-emerald-600 py-1 font-bold transition focus:outline-none select-none">
+          <span id="txtDrawerTotal" class="text-emerald-600 font-extrabold text-sm">$1.00</span>
+          <svg id="iconDrawerCaret" class="w-3.5 h-3.5 text-slate-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- Cost Breakdown Drawer Dropdown -->
+      <div id="dropdownDrawerBreakdown" class="hidden absolute right-5 bottom-32 z-35 w-72 bg-white rounded-xl shadow-2xl border border-slate-200 p-4">
+        <div class="text-xs font-bold text-slate-800 pb-2 mb-2 border-b border-slate-100">Cost Breakdown</div>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between text-slate-500 font-medium">
+            <span>Base Package Added Price</span>
+            <span>$1.00</span>
+          </div>
+          
+          <div id="drawerAddedByModifyContainer" class="hidden border-t border-slate-100 pt-2 mt-2 w-full">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-700 font-bold text-xs">Added by modify</span>
+            </div>
+            
+            <div id="drawerAddedByModifyList" class="mt-1.5 space-y-1 pl-2 border-l border-slate-100 max-h-[140px] overflow-y-auto custom-scrollbar w-full">
+              <!-- Dynamically populated checked rows with 5 items scroll-limit -->
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <p class="text-[9.5px] text-slate-400 leading-normal text-right">
+        *Package Cost Does Not Include Pass-Through, Health Screening Fees, And Taxes.
+      </p>
+
+      <div class="flex justify-end gap-3 mt-2 w-full">
+        <button id="btnCancelDrawer" class="flex items-center justify-center gap-1.5 bg-white border border-blue-600 hover:bg-blue-50 text-blue-600 text-xs font-bold py-2.5 px-4 rounded-lg shadow-sm transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+          Cancel
+        </button>
+        
+        <button id="btnApplyDrawer" class="flex items-center justify-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-5 rounded-lg shadow transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+          Next
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const appState = {
+      flowType: 'invite', // 'invite' or 'behalf'
+      clientName: 'Work Validater',
+      basePackagePrice: 1.00,
+      checks: [
+        // Identity (Defaults included, but configurable)
+        { id: 'identity-sol', category: 'Identity', name: 'Identity Solution', price: 1.00, checked: false, isDefault: false },
+        { id: 'ss-trace', category: 'Identity', name: 'Social Security Trace', price: 1.10, checked: true, isDefault: true },
+        
+        // Motor Vehicle
+        { id: 'driving-rec', category: 'Motor Vehicle', name: 'Driving Record', price: 8.00, checked: false, isDefault: false },
+        
+        // Basic Search
+        { id: 'child-abuse', category: 'Basic Search', name: 'Child Abuse Registry - Pennsylvania', price: 2.00, checked: false, isDefault: false },
+        { id: 'fda-debar', category: 'Basic Search', name: 'FDA Debarment', price: 3.00, checked: false, isDefault: false },
+        { id: 'gsa-sam', category: 'Basic Search', name: 'GSA/SAM List', price: 8.00, checked: false, isDefault: false },
+        { id: 'healthcare', category: 'Basic Search', name: 'Healthcare Sanctions Level 3', price: 6.00, checked: false, isDefault: false },
+        { id: 'national-crim', category: 'Basic Search', name: 'National Criminal', price: 7.00, checked: false, isDefault: false },
+        { id: 'oig-hhs', category: 'Basic Search', name: 'OIG Department Of Health And Human Services', price: 4.00, checked: false, isDefault: false },
+        { id: 'pa-patch', category: 'Basic Search', name: 'Pa Patch', price: 6.00, checked: false, isDefault: false },
+        { id: 'sanctions-watchlist', category: 'Basic Search', name: 'Sanctions And Watchlist Search', price: 6.00, checked: false, isDefault: false },
+        { id: 'sex-offender', category: 'Basic Search', name: 'Sex Offender Registry', price: 4.00, checked: true, isDefault: true },
+
+        // Advanced Criminal
+        { id: 'county-crim', category: 'Advanced Criminal', name: 'County Criminal Check', price: 8.67, checked: true, isDefault: true },
+        { id: 'state-crim', category: 'Advanced Criminal', name: 'State Criminal Check', price: 2.00, checked: true, isDefault: true },
+        { id: 'county-civil', category: 'Advanced Criminal', name: 'County Civil Check', price: 4.00, checked: false, isDefault: false }
+      ],
+      tempSelections: {},
+      activityAddedChecks: [], // Stores checks successfully applied in the current simulator run
+      tableFilters: {
+        package: '',
+        check: '',
+        jurisdiction: '',
+        name: '',
+        completed: '',
+        price: '',
+        passthrough: '',
+        discount: '',
+        packagePrice: ''
+      }
+    };
+
+    // DOM Elements - Consolidated exactly once (Will be initialized inside init on load)
+    let btnOpenChecksDrawer, modifyDrawer, drawerOverlay, btnCloseDrawer, btnCancelDrawer, btnApplyDrawer;
+    let txtDrawerTotal, btnDrawerCaret, iconDrawerCaret, dropdownDrawerBreakdown, drawerAddedByModifyContainer, drawerAddedByModifyList;
+    let searchChecks, drawerCategoryContent, timelineContainer, inputClientName;
+    let profileIdentityCustomContainer, profileCriminalCustomContainer, profileAdvancedCustomContainer;
+    let btnSelectInviteFlow, btnSelectOnBehalfFlow;
+    let btnOpenCostSummary, costSummaryModal, btnCloseCostSummaryX, btnCloseCostSummaryBtn, btnExportCSV, costSummaryTableBody, costSummaryTotalRow, costSummaryGrandTotalRow, txtPaginationInfo;
+    let txtMainTotal, btnMainCaret, iconMainCaret, dropdownMainBreakdown, addedByModifyContainer, addedByModifyList, btnToggleAddedByModify, iconAddedByModify;
+
+    // Collapsible "Added by modify" expansion states
+    let mainAddedByModifyExpanded = true;
+
+    function init() {
+      // Initialize all DOM references safely now that DOM is fully parsed
+      btnOpenChecksDrawer = document.getElementById('btnOpenChecksDrawer');
+      modifyDrawer = document.getElementById('modifyDrawer');
+      drawerOverlay = document.getElementById('drawerOverlay');
+      btnCloseDrawer = document.getElementById('btnCloseDrawer');
+      btnCancelDrawer = document.getElementById('btnCancelDrawer');
+      btnApplyDrawer = document.getElementById('btnApplyDrawer');
+      
+      txtDrawerTotal = document.getElementById('txtDrawerTotal');
+      btnDrawerCaret = document.getElementById('btnDrawerCaret');
+      iconDrawerCaret = document.getElementById('iconDrawerCaret');
+      dropdownDrawerBreakdown = document.getElementById('dropdownDrawerBreakdown');
+      drawerAddedByModifyContainer = document.getElementById('drawerAddedByModifyContainer');
+      drawerAddedByModifyList = document.getElementById('drawerAddedByModifyList');
+
+      searchChecks = document.getElementById('searchChecks');
+      drawerCategoryContent = document.getElementById('drawerCategoryContent');
+      timelineContainer = document.getElementById('timelineContainer');
+      inputClientName = document.getElementById('inputClientName');
+
+      profileIdentityCustomContainer = document.getElementById('profileIdentityCustomContainer');
+      profileCriminalCustomContainer = document.getElementById('profileCriminalCustomContainer');
+      profileAdvancedCustomContainer = document.getElementById('profileAdvancedCustomContainer');
+
+      btnSelectInviteFlow = document.getElementById('btnSelectInviteFlow');
+      btnSelectOnBehalfFlow = document.getElementById('btnSelectOnBehalfFlow');
+
+      btnOpenCostSummary = document.getElementById('btnOpenCostSummary');
+      costSummaryModal = document.getElementById('costSummaryModal');
+      btnCloseCostSummaryX = document.getElementById('btnCloseCostSummaryX');
+      btnCloseCostSummaryBtn = document.getElementById('btnCloseCostSummaryBtn');
+      btnExportCSV = document.getElementById('btnExportCSV');
+      costSummaryTableBody = document.getElementById('costSummaryTableBody');
+      costSummaryTotalRow = document.getElementById('costSummaryTotalRow');
+      costSummaryGrandTotalRow = document.getElementById('costSummaryGrandTotalRow');
+      txtPaginationInfo = document.getElementById('txtPaginationInfo');
+
+      txtMainTotal = document.getElementById('txtMainTotal');
+      btnMainCaret = document.getElementById('btnMainCaret');
+      iconMainCaret = document.getElementById('iconMainCaret');
+      dropdownMainBreakdown = document.getElementById('dropdownMainBreakdown');
+      addedByModifyContainer = document.getElementById('addedByModifyContainer');
+      addedByModifyList = document.getElementById('addedByModifyList');
+      btnToggleAddedByModify = document.getElementById('btnToggleAddedByModify');
+      iconAddedByModify = document.getElementById('iconAddedByModify');
+
+      // General Event Handlers
+      btnOpenChecksDrawer.addEventListener('click', openDrawer);
+      btnCloseDrawer.addEventListener('click', closeDrawer);
+      btnCancelDrawer.addEventListener('click', closeDrawer);
+      btnApplyDrawer.addEventListener('click', saveDrawerModifications);
+      drawerOverlay.addEventListener('click', closeDrawer);
+
+      // Cost Summary Modal Triggers
+      btnOpenCostSummary.addEventListener('click', openCostSummaryModal);
+      btnCloseCostSummaryX.addEventListener('click', closeCostSummaryModal);
+      btnCloseCostSummaryBtn.addEventListener('click', closeCostSummaryModal);
+      btnExportCSV.addEventListener('click', exportCostSummaryToCSV);
+
+      // Filter Inputs for Cost Summary
+      document.querySelectorAll('input[data-filter]').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const filterKey = e.target.getAttribute('data-filter');
+          appState.tableFilters[filterKey] = e.target.value.toLowerCase().trim();
+          renderCostSummaryRows();
+        });
+      });
+
+      // Caret popover toggle inside drawer
+      btnDrawerCaret.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = dropdownDrawerBreakdown.classList.contains('hidden');
+        if (isHidden) {
+          dropdownDrawerBreakdown.classList.remove('hidden');
+          iconDrawerCaret.classList.add('rotate-180');
+        } else {
+          dropdownDrawerBreakdown.classList.add('hidden');
+          iconDrawerCaret.classList.remove('rotate-180');
+        }
+      });
+
+      // Click Outside Closes Drawer Breakdown Dropdown
+      document.addEventListener('click', () => {
+        dropdownDrawerBreakdown.classList.add('hidden');
+        iconDrawerCaret.classList.remove('rotate-180');
+      });
+
+      // Main Caret Breakdown Menu Toggle
+      if (btnMainCaret) {
+        btnMainCaret.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = dropdownMainBreakdown.classList.contains('hidden');
+          if (isHidden) {
+            dropdownMainBreakdown.classList.remove('hidden');
+            iconMainCaret.classList.add('rotate-180');
+          } else {
+            dropdownMainBreakdown.classList.add('hidden');
+            iconMainCaret.classList.remove('rotate-180');
+          }
+        });
+      }
+
+      // Added by Modify Inner Collapsible Action (Main page)
+      if (btnToggleAddedByModify) {
+        btnToggleAddedByModify.addEventListener('click', (e) => {
+          e.stopPropagation();
+          mainAddedByModifyExpanded = !mainAddedByModifyExpanded;
+          if (mainAddedByModifyExpanded) {
+            addedByModifyList.classList.remove('hidden');
+            iconAddedByModify.classList.add('rotate-180');
+          } else {
+            addedByModifyList.classList.add('hidden');
+            iconAddedByModify.classList.remove('rotate-180');
+          }
+        });
+      }
+
+      // Client name tracking
+      inputClientName.addEventListener('input', () => {
+        appState.clientName = inputClientName.value.trim() || 'Work Validater';
+        document.getElementById('addedByLabel').textContent = appState.clientName;
+        renderTimeline();
+      });
+
+      // Flow switches
+      btnSelectInviteFlow.addEventListener('click', () => {
+        switchFlow('invite');
+      });
+      btnSelectOnBehalfFlow.addEventListener('click', () => {
+        switchFlow('behalf');
+      });
+
+      searchChecks.addEventListener('input', (e) => {
+        renderDrawerCategories(e.target.value.toLowerCase().trim());
+      });
+
+      // Load initial layout
+      renderTimeline();
+      applySelectionsToVerifiedProfile();
+      refreshMainView();
+    }
+
+    function switchFlow(flow) {
+      appState.flowType = flow;
+      
+      // Update simulator buttons style
+      if (flow === 'invite') {
+        btnSelectInviteFlow.className = "px-4 py-2 rounded-lg bg-white shadow-sm text-slate-800 transition duration-155";
+        btnSelectOnBehalfFlow.className = "px-4 py-2 rounded-lg text-slate-500 hover:text-slate-855 transition duration-155";
+      } else {
+        btnSelectOnBehalfFlow.className = "px-4 py-2 rounded-lg bg-white shadow-sm text-slate-800 transition duration-155";
+        btnSelectInviteFlow.className = "px-4 py-2 rounded-lg text-slate-500 hover:text-slate-855 transition duration-155";
+      }
+
+      renderTimeline();
+    }
+
+    function renderDrawerCategories(filterText = '') {
+      drawerCategoryContent.innerHTML = '';
+      const categories = ['Identity', 'Motor Vehicle', 'Basic Search', 'Advanced Criminal'];
+
+      categories.forEach(cat => {
+        const matches = appState.checks.filter(mod => {
+          if (mod.category !== cat) return false;
+          if (filterText) {
+            return mod.name.toLowerCase().includes(filterText);
+          }
+          return true;
+        });
+
+        if (matches.length === 0) return;
+
+        const section = document.createElement('div');
+        section.className = 'space-y-2.5';
+
+        // Select Category SVGs matching screenshot 2
+        let iconSvg = '';
+        if (cat === 'Identity') {
+          iconSvg = `<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>`;
+        } else if (cat === 'Motor Vehicle') {
+          iconSvg = `<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>`;
+        } else if (cat === 'Basic Search') {
+          iconSvg = `<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`;
+        } else if (cat === 'Advanced Criminal') {
+          iconSvg = `<svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
+        }
+
+        section.innerHTML = `
+          <div class="flex items-center gap-1.5 text-slate-700 font-bold text-xs uppercase tracking-wider pb-1">
+            ${iconSvg}
+            ${cat}
+          </div>
+        `;
+
+        const listContainer = document.createElement('div');
+        listContainer.className = 'space-y-1.5';
+
+        matches.forEach(mod => {
+          const isChecked = appState.tempSelections[mod.id] !== undefined ? appState.tempSelections[mod.id] : mod.checked;
+          const itemRow = document.createElement('div');
+
+          if (mod.isDefault) {
+            // Pre-selected uncheckable package check styling (Matches light blue checkbox in image_bc6f88.png)
+            itemRow.className = "flex items-center justify-between p-3.5 bg-[#f8fafc] rounded-xl border border-slate-100 text-xs select-none";
+            itemRow.innerHTML = `
+              <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center w-5 h-5 rounded bg-[#93c5fd] text-white cursor-not-allowed select-none transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="font-semibold text-slate-600">${mod.name}</span>
+              </div>
+              <span class="font-bold text-blue-600 flex items-center gap-1">$ ${mod.price.toFixed(mod.price % 1 === 0 ? 0 : 2)} <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></span>
+            `;
+          } else {
+            // User-toggleable checks (Solid blue when checked, light outline when unchecked)
+            itemRow.className = "flex items-center justify-between p-3.5 bg-[#f8fafc] hover:bg-slate-50 rounded-xl border border-slate-100 text-xs cursor-pointer select-none transition";
+            
+            itemRow.onclick = () => {
+              appState.tempSelections[mod.id] = !isChecked;
+              renderDrawerCategories(filterText);
+              calculateDrawerLiveTotal();
+            };
+
+            let checkboxMarkup = '';
+            if (isChecked) {
+              checkboxMarkup = `
+                <div class="flex items-center justify-center w-5 h-5 rounded bg-blue-600 text-white transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+              `;
+            } else {
+              checkboxMarkup = `
+                <div class="w-5 h-5 rounded border border-slate-300 bg-slate-100 transition-colors"></div>
+              `;
+            }
+
+            itemRow.innerHTML = `
+              <div class="flex items-center gap-3">
+                ${checkboxMarkup}
+                <span class="font-semibold text-slate-600">${mod.name}</span>
+              </div>
+              <span class="font-bold text-blue-600 flex items-center gap-1">$ ${mod.price} <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></span>
+            `;
+          }
+
+          listContainer.appendChild(itemRow);
+        });
+
+        section.appendChild(listContainer);
+        drawerCategoryContent.appendChild(section);
+      });
+    }
+
+    function calculateDrawerLiveTotal() {
+      let sum = appState.basePackagePrice;
+      let addedModSum = 0;
+      drawerAddedByModifyList.innerHTML = '';
+
+      appState.checks.forEach(mod => {
+        const isChecked = appState.tempSelections[mod.id] !== undefined ? appState.tempSelections[mod.id] : mod.checked;
+        if (isChecked && !mod.isDefault) {
+          sum += mod.price;
+          addedModSum += mod.price;
+          // Clean layout: Truncated name, Title tooltip, 24px Gap, and No Bullet points
+          drawerAddedByModifyList.innerHTML += `
+            <div class="flex justify-between items-center gap-[24px] text-slate-500 font-medium text-xs py-1 min-w-0" title="${mod.name}">
+              <span class="truncate flex-1 text-left min-w-0 font-bold">${mod.name}</span>
+              <span class="text-slate-655 font-bold shrink-0">+$${mod.price.toFixed(2)}</span>
+            </div>
+          `;
+        }
+      });
+
+      txtDrawerTotal.textContent = `$${sum.toFixed(2)}`;
+
+      if (addedModSum > 0) {
+        drawerAddedByModifyContainer.classList.remove('hidden');
+      } else {
+        drawerAddedByModifyContainer.classList.add('hidden');
+      }
+    }
+
+    function openDrawer() {
+      // Clone state checked variables to temporary selection tracking object
+      appState.checks.forEach(mod => {
+        appState.tempSelections[mod.id] = mod.checked;
+      });
+
+      renderDrawerCategories();
+      calculateDrawerLiveTotal();
+      modifyDrawer.classList.remove('hidden');
+      drawerOverlay.classList.remove('hidden');
+      setTimeout(() => {
+        modifyDrawer.classList.remove('translate-x-full');
+      }, 20);
+    }
+
+    function closeDrawer() {
+      modifyDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        modifyDrawer.classList.add('hidden');
+        drawerOverlay.classList.add('hidden');
+      }, 300);
+    }
+
+    function saveDrawerModifications() {
+      // Find what newly checked items are added this turn
+      const newlyAddedList = [];
+      appState.checks.forEach(mod => {
+        const wasChecked = mod.checked;
+        const nowChecked = appState.tempSelections[mod.id] !== undefined ? appState.tempSelections[mod.id] : wasChecked;
+        
+        mod.checked = nowChecked;
+        if (nowChecked && !wasChecked) {
+          newlyAddedList.push(mod.name);
+        }
+      });
+
+      if (newlyAddedList.length > 0) {
+        appState.activityAddedChecks = [...appState.activityAddedChecks, ...newlyAddedList];
+      }
+
+      applySelectionsToVerifiedProfile();
+      renderTimeline();
+      refreshMainView();
+      closeDrawer();
+    }
+
+    // Reflect checks added from requested modal onto right-side Verified Profile columns
+    function applySelectionsToVerifiedProfile() {
+      profileIdentityCustomContainer.innerHTML = '';
+      profileCriminalCustomContainer.innerHTML = '';
+      profileAdvancedCustomContainer.innerHTML = '';
+
+      appState.checks.forEach(mod => {
+        if (mod.checked && !mod.isDefault) {
+          const row = document.createElement('div');
+          row.className = "bg-[#f8fafc] border border-slate-100 rounded-xl p-3.5 flex justify-between items-start text-xs";
+          row.innerHTML = `
+            <span class="font-bold text-slate-700 mt-0.5">${mod.name}</span>
+            <div class="flex flex-col items-end shrink-0 select-none">
+              <span class="text-[10px] font-bold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">In Progress</span>
+              <span class="text-[10px] text-slate-400 font-bold mt-1">05/12/2026</span>
+            </div>
+          `;
+
+          if (mod.category === 'Identity') {
+            profileIdentityCustomContainer.appendChild(row);
+          } else if (mod.category === 'Basic Search') {
+            profileCriminalCustomContainer.appendChild(row);
+          } else if (mod.category === 'Motor Vehicle' || mod.category === 'Advanced Criminal') {
+            profileAdvancedCustomContainer.appendChild(row);
+          }
+        }
+      });
+    }
+
+    // Toggle description read more collapsible block smoothly
+    window.toggleReadMore = function(e) {
+      e.stopPropagation();
+      const btn = e.currentTarget;
+      const label = btn.querySelector('span');
+      const arrow = btn.querySelector('svg');
+      const details = btn.nextElementSibling;
+
+      if (details.classList.contains('hidden')) {
+        details.classList.remove('hidden');
+        label.textContent = 'Read Less';
+        arrow.classList.add('rotate-180');
+      } else {
+        details.classList.add('hidden');
+        label.textContent = 'Read More';
+        arrow.classList.remove('rotate-180');
+      }
+    }
+
+    // Render timeline feed reflecting Vetty exact layouts & chronological dynamic updates
+    function renderTimeline() {
+      timelineContainer.innerHTML = '';
+
+      const dateA = '05/12/26';
+      const dateB = '05/13/26';
+
+      let feedItems = [];
+
+      if (appState.flowType === 'invite') {
+        // Invite Flow Timeline Steps (starts from bottom: oldest at bottom, newest at top)
+        feedItems.push({
+          title: 'Invitation Sent',
+          desc: `Sent to Test Emp`,
+          date: dateA,
+          active: true
+        });
+
+        // Scenario Injector if modifications are added (Creates distinct nodes per check added)
+        if (appState.activityAddedChecks.length > 0) {
+          appState.activityAddedChecks.forEach(checkName => {
+            feedItems.push({
+              title: `${appState.clientName} Has Started Additional Individual Check - ${checkName}`,
+              desc: `Client added additional check.`,
+              date: dateB,
+              active: false
+            });
+          });
+        }
+
+      } else {
+        // Fill on Behalf Timeline Steps (oldest at bottom, newest at top)
+        feedItems.push({
+          title: 'Client Has Started Filling Candidate’s Application.',
+          desc: `${appState.clientName} has initiated the application filling process on behalf of Test Emp.`,
+          date: dateA,
+          active: true
+        });
+
+        // Scenario Injector if modifications are added (Creates distinct nodes per check added)
+        if (appState.activityAddedChecks.length > 0) {
+          appState.activityAddedChecks.forEach(checkName => {
+            feedItems.push({
+              title: `${appState.clientName} Has Started Additional Individual Check - ${checkName}`,
+              desc: `Client added additional check during application filling.`,
+              date: dateB,
+              active: false
+            });
+          });
+        }
+      }
+
+      // Render timeline list bottom-to-top (Physical chronology: first item at bottom, latest at top)
+      feedItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = "flex items-start gap-4 relative timeline-card";
+
+        let bulletMarkup = '';
+        if (item.active) {
+          bulletMarkup = `
+            <div class="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center border-4 border-white shadow-sm shrink-0 z-10 select-none">
+              <div class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></div>
+            </div>
+          `;
+        } else {
+          bulletMarkup = `
+            <div class="w-7 h-7 rounded-full bg-pink-100 flex items-center justify-center border-4 border-white shadow-sm shrink-0 z-10 select-none">
+              <div class="w-2.5 h-2.5 rounded-full bg-pink-600"></div>
+            </div>
+          `;
+        }
+
+        // Draw line conditionally inside card so it doesn't dangle on the last item
+        card.innerHTML = `
+          <div class="relative flex flex-col items-center select-none">
+            ${bulletMarkup}
+            <div class="absolute top-7 bottom-0 w-[2px] bg-slate-200 z-0 line-segment"></div>
+          </div>
+          <div class="flex-1 min-w-0 p-1">
+            <div class="flex justify-between items-start gap-2">
+              <h4 class="text-xs font-bold text-slate-800">${item.title}</h4>
+              <span class="text-[10px] text-slate-400 font-bold tracking-wide shrink-0">${item.date}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+        `;
+
+        if (timelineContainer.firstChild) {
+          timelineContainer.insertBefore(card, timelineContainer.firstChild);
+        } else {
+          timelineContainer.appendChild(card);
+        }
+      });
+      
+      // Select the physical bottom-most timeline element and hide its connector line segment
+      const timelineCards = timelineContainer.querySelectorAll('.timeline-card');
+      if (timelineCards.length > 0) {
+        const oldestCard = timelineCards[timelineCards.length - 1];
+        const lineSeg = oldestCard.querySelector('.line-segment');
+        if (lineSeg) {
+          lineSeg.style.display = 'none';
+        }
+      }
+    }
+
+    // ==========================================
+    // COST SUMMARY MODAL LOGIC (IMAGE_E6AAA5)
+    // ==========================================
+    function openCostSummaryModal() {
+      document.getElementById('costSummaryTitle').textContent = `Cost Summary for Test Emp`;
+      renderCostSummaryRows();
+      costSummaryModal.classList.remove('hidden');
+    }
+
+    function closeCostSummaryModal() {
+      costSummaryModal.classList.add('hidden');
+    }
+
+    // Generates precise mock jurisdictions based on check type
+    function getJurisdictionForCheck(name) {
+      if (name.includes('County')) return 'Liberty';
+      if (name.includes('State')) return 'GA';
+      if (name.includes('Pennsylvania')) return 'Liberty';
+      return 'GA';
+    }
+
+    function renderCostSummaryRows() {
+      costSummaryTableBody.innerHTML = '';
+      
+      // Collect baseline row data + all added custom checks
+      const activeCustomChecks = appState.checks.filter(mod => mod.checked && !mod.isDefault);
+      
+      // Row Array setup
+      const allRows = [];
+      
+      // 1. First Row: The package actual package name that is currently shown
+      allRows.push({
+        isPackage: true,
+        packageName: 'basic package',
+        checkName: '',
+        jurisdiction: '',
+        namesSearched: '',
+        completedDate: '',
+        price: 0,
+        passthrough: 0,
+        discount: 0,
+        packagePrice: appState.basePackagePrice
+      });
+
+      // 2. Next Rows: "Additional check added by client" - with respective checks
+      activeCustomChecks.forEach(mod => {
+        allRows.push({
+          isPackage: false,
+          packageName: 'Additional check added by client',
+          checkName: mod.name,
+          jurisdiction: getJurisdictionForCheck(mod.name),
+          namesSearched: 'Test Emp',
+          completedDate: '',
+          price: mod.price, // <- Now mapped correctly to Price column
+          passthrough: 0,   // <- Passthrough is now 0 for additional checks
+          discount: 0,
+          packagePrice: 0
+        });
+      });
+
+      // Filter rows locally on user inputs
+      const filteredRows = allRows.filter(row => {
+        const pFilter = appState.tableFilters.package;
+        const cFilter = appState.tableFilters.check;
+        const jFilter = appState.tableFilters.jurisdiction;
+        const nFilter = appState.tableFilters.name;
+        const dFilter = appState.tableFilters.completed;
+        const prFilter = appState.tableFilters.price;
+        const paFilter = appState.tableFilters.passthrough;
+        const diFilter = appState.tableFilters.discount;
+        const pkgFilter = appState.tableFilters.packagePrice;
+
+        if (pFilter && !row.packageName.toLowerCase().includes(pFilter)) return false;
+        if (cFilter && !row.checkName.toLowerCase().includes(cFilter)) return false;
+        if (jFilter && !row.jurisdiction.toLowerCase().includes(jFilter)) return false;
+        if (nFilter && !row.namesSearched.toLowerCase().includes(nFilter)) return false;
+        if (dFilter && !row.completedDate.toLowerCase().includes(dFilter)) return false;
+        if (prFilter && !row.price.toString().includes(prFilter)) return false;
+        if (paFilter && !row.passthrough.toString().includes(paFilter)) return false;
+        if (diFilter && !row.discount.toString().includes(diFilter)) return false;
+        if (pkgFilter && !row.packagePrice.toString().includes(pkgFilter)) return false;
+
+        return true;
+      });
+
+      // Render Rows
+      let runningPriceSum = 0;
+      let runningPassthroughSum = 0;
+      let runningDiscountSum = 0;
+      let runningPackageSum = 0;
+
+      filteredRows.forEach((row, idx) => {
+        runningPriceSum += row.price;
+        runningPassthroughSum += row.passthrough;
+        runningDiscountSum += row.discount;
+        runningPackageSum += row.packagePrice;
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50 transition even:bg-slate-50/30";
+        tr.innerHTML = `
+          <td class="p-3 text-center border-r border-slate-100"><input type="checkbox" checked disabled class="rounded border-slate-300 text-blue-600 focus:ring-blue-500"></td>
+          <td class="p-3 text-slate-400 font-semibold border-r border-slate-100 text-center select-none">${idx + 1}</td>
+          <td class="p-3 font-semibold border-r border-slate-100">${row.packageName}</td>
+          <td class="p-3 font-semibold border-r border-slate-100 text-slate-500">${row.checkName || ''}</td>
+          <td class="p-3 font-semibold border-r border-slate-100 text-slate-500">${row.jurisdiction || ''}</td>
+          <td class="p-3 font-semibold border-r border-slate-100 text-slate-500">${row.namesSearched || ''}</td>
+          <td class="p-3 font-semibold border-r border-slate-100 text-slate-500">${row.completedDate || ''}</td>
+          <td class="p-3 text-right font-bold border-r border-slate-100 text-slate-500">$${row.price.toFixed(modPriceFormat(row.price))}</td>
+          <td class="p-3 text-right font-bold border-r border-slate-100 text-slate-500">$${row.passthrough.toFixed(modPriceFormat(row.passthrough))}</td>
+          <td class="p-3 text-right font-bold border-r border-slate-100 text-slate-500">$${row.discount}</td>
+          <td class="p-3 text-right font-bold text-slate-500">$${row.packagePrice.toFixed(2)}</td>
+        `;
+        costSummaryTableBody.appendChild(tr);
+      });
+
+      // Helper price output formatting
+      function modPriceFormat(val) {
+        return val % 1 === 0 ? 0 : 2;
+      }
+
+      // Update Pagination label info bar
+      txtPaginationInfo.textContent = `1 to ${filteredRows.length} of ${filteredRows.length}`;
+
+      // Update Total Footers dynamically
+      costSummaryTotalRow.innerHTML = `
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3 text-right text-slate-800">Total</td>
+        <td class="p-3 text-right font-extrabold text-slate-800">$${runningPriceSum.toFixed(2)}</td>
+        <td class="p-3 text-right font-extrabold text-slate-800">$${runningPassthroughSum.toFixed(2)}</td>
+        <td class="p-3 text-right font-extrabold text-slate-800">$${runningDiscountSum}</td>
+        <td class="p-3 text-right font-extrabold text-slate-800">$${runningPackageSum.toFixed(2)}</td>
+      `;
+
+      const grandTotalSum = runningPriceSum + runningPassthroughSum + runningPackageSum;
+      costSummaryGrandTotalRow.innerHTML = `
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3"></td>
+        <td class="p-3 text-right text-slate-800">Grand Total</td>
+        <td class="p-3 text-right font-black text-slate-900 text-sm" colspan="4">$${grandTotalSum.toFixed(2)}</td>
+      `;
+    }
+
+    // Export to Spreadsheet/CSV Logic (Restructured perfectly matching image_f626a8.png layout format)
+    function exportCostSummaryToCSV() {
+      const activeCustomChecks = appState.checks.filter(mod => mod.checked && !mod.isDefault);
+      
+      let csvContent = "";
+      
+      // Top Level Profile Meta Blocks exactly as shown in KajalStrimliner sheet screenshot
+      csvContent += `Candidate Name,Test Emp\n`;
+      csvContent += `Client Name,${appState.clientName}\n`;
+      csvContent += `Department,Talent Acquisition\n`;
+      csvContent += `Location,New Newyork\n`;
+      csvContent += `Package Name,basic package\n\n`; // Blank line after Package Name
+      
+      // Grid Header row matching image_f626a8 exactly
+      csvContent += "Package Name,Check Name,Jurisdictions Searched,Names Searched,Completed Date,Price,Passthrough Fee,Discount,Package Price\n";
+      
+      // First row representing base package price
+      csvContent += `basic package,,,,,$0.00,$0.00,$0.00,$${appState.basePackagePrice.toFixed(2)}\n`;
+      
+      // Secondary rows for additions (Pricing correctly mapped to Price column in CSV)
+      let runningPrice = 0;
+      activeCustomChecks.forEach(mod => {
+        runningPrice += mod.price;
+        csvContent += `Additional check added by client,${mod.name},${getJurisdictionForCheck(mod.name)},Test Emp,,$${mod.price.toFixed(2)},$0.00,$0.00,$0.00\n`;
+      });
+
+      // Dynamic Subtotals
+      csvContent += `,,,,Totals:,$${runningPrice.toFixed(2)},$0.00,$0.00,$${appState.basePackagePrice.toFixed(2)}\n`;
+      
+      // Grand Totals Summation
+      const grandTotalSum = runningPrice + appState.basePackagePrice;
+      csvContent += `,,,,Grand Total:,$${grandTotalSum.toFixed(2)},,,\n`;
+
+      // Trigger standard CSV download cleanly
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", "vetty_cost_summary_test_emp.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Refresh Expansion/Collapse of Breakdown
+    function refreshMainView() {
+      let finalSum = appState.basePackagePrice;
+      let addedModSum = 0;
+
+      // Reset main page dropdown list
+      if (addedByModifyList) {
+        addedByModifyList.innerHTML = '';
+      }
+
+      let hasAnyCustomMod = false;
+
+      appState.checks.forEach(mod => {
+        if (mod.checked && !mod.isDefault) {
+          finalSum += mod.price;
+          addedModSum += mod.price;
+          hasAnyCustomMod = true;
+
+          // Append check without pricing label inside popover (Pricing stacked cleanly under label column)
+          // Clean layout: Truncated name, Title tooltip, 24px Gap, and No Bullet points
+          if (addedByModifyList) {
+            addedByModifyList.innerHTML += `
+              <div class="flex justify-between items-center gap-[24px] text-slate-500 font-medium text-xs py-1 min-w-0" title="${mod.name}">
+                <span class="truncate flex-1 text-left min-w-0 font-bold">${mod.name}</span>
+                <span class="text-slate-655 font-bold shrink-0">+$${mod.price.toFixed(2)}</span>
+              </div>
+            `;
+          }
+        }
+      });
+
+      // Toggle conditional visibility of "Added by modify" option in Main Breakdown Dropdown
+      if (addedByModifyContainer) {
+        if (hasAnyCustomMod) {
+          addedByModifyContainer.classList.remove('hidden');
+        } else {
+          addedByModifyContainer.classList.add('hidden');
+        }
+      }
+
+      if (txtMainTotal) {
+        txtMainTotal.textContent = `$${finalSum.toFixed(2)}`;
+      }
+    }
+
+    // Execute safe DOM initialization on document parse complete
+    window.addEventListener('DOMContentLoaded', () => {
+      init();
+    });
+  </script>
+</body>
+</html>
